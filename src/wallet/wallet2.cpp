@@ -4837,6 +4837,11 @@ boost::optional<wallet2::keys_file_data> wallet2::get_keys_file_data(const crypt
 
   value2.SetInt(m_polyseed ? 1 : 0);
   json.AddMember("polyseed", value2, json.GetAllocator());
+  if (m_background_sync_type == BackgroundSyncCustomPassword && !background_keys_file && m_custom_background_key)
+  {
+    value.SetString(reinterpret_cast<const char*>(m_custom_background_key.get().data()), m_custom_background_key.get().size());
+    json.AddMember("custom_background_key", value, json.GetAllocator());
+  }
 
   // Serialize the JSON object
   rapidjson::StringBuffer buffer;
@@ -5072,6 +5077,7 @@ bool wallet2::load_keys_buf(const std::string& keys_buf, const epee::wipeable_st
     m_allow_mismatched_daemon_version = false;
     m_custom_background_key = boost::none;
     m_polyseed = false;
+    m_custom_background_key = boost::none;
   }
   else if(json.IsObject())
   {
