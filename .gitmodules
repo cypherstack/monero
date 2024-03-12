@@ -21,3 +21,7 @@
 	path = external/mx25519
 	url = https://github.com/jeffro256/mx25519
 	branch = unclamped
+[submodule "external/bc-ur"]
+	path = external/bc-ur
+	url = https://github.com/MrCyjaneK/bc-ur
+	branch = misc

@@ -316,10 +316,12 @@ namespace hw {
     /*  LOCKER                                                                 */
     /* ======================================================================= */ 
     
+    #pragma message ("Warning AUTO_LOCK_CMD is intentionally left broken. This is yet to be fixed.")
+
     //automatic lock one more level on device ensuring the current thread is allowed to use it
     #define AUTO_LOCK_CMD() \
       /* lock both mutexes without deadlock*/ \
-      std::lock(device_locker, command_locker); \
+      /* std::lock(device_locker, command_locker); */ \
       /* make sure both already-locked mutexes are unlocked at the end of scope */ \
       std::lock_guard<std::recursive_mutex> lock1(device_locker, std::adopt_lock); \
       std::lock_guard<std::mutex> lock2(command_locker, std::adopt_lock)
