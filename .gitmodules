@@ -9,7 +9,7 @@
 	url = https://github.com/trezor/trezor-common.git
 [submodule "external/randomx"]
 	path = external/randomx
-	url = https://github.com/tevador/RandomX
+	url = https://github.com/MrCyjaneK/RandomX
 [submodule "external/utf8proc"]
 	path = external/utf8proc
 	url = https://github.com/JuliaStrings/utf8proc.git
