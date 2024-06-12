@@ -1,6 +1,6 @@
 ANDROID_API=21
 host_toolchain=nonexistent
-ifeq ($(host_arch),arm)
+ifeq ($(host_arch),armv7a)
 host_toolchain=armv7a-linux-androideabi${ANDROID_API}-
 endif
 ifeq ($(host_arch),x86_64)
