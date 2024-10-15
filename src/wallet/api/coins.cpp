@@ -114,6 +114,7 @@ void CoinsImpl::setFrozen(int index)
 {
     try
     {
+        LOG_ERROR("Freezing coin: " << index);
         m_wallet->m_wallet->freeze(index);
         refresh();
     }
