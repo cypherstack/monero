@@ -40,6 +40,7 @@ set(wallet_sources
   message_transporter.cpp
   scanning_tools.cpp
   tx_builder.cpp
+  wallet_cache_to_json.cpp
 )
 
 monero_find_all_headers(wallet_private_headers "${CMAKE_CURRENT_SOURCE_DIR}")
