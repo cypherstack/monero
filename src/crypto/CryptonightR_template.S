@@ -1588,3 +1588,7 @@ FN_PREFIX(CryptonightR_instruction_mov254):
 FN_PREFIX(CryptonightR_instruction_mov255):
 
 FN_PREFIX(CryptonightR_instruction_mov256):
+
+#ifdef __linux__
+.section .note.GNU-stack,"",@progbits
+#endif
